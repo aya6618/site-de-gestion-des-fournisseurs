@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Fournisseurs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Gestion des Fournisseurs</h1>
+        </header>
+
+        <!-- Formulaire d'ajout -->
+        <section class="form-section">
+            <h2>Ajouter un fournisseur</h2>
+            <form id="fournisseurForm">
+                <div class="form-group">
+                    <input type="text" id="nom" placeholder="Nom du fournisseur" required>
+                    <input type="text" id="contact" placeholder="Personne de contact" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="tel" id="telephone" placeholder="Téléphone" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="specialite" placeholder="Spécialité" required>
+                    <input type="number" id="note" placeholder="Note (0-5)" min="0" max="5" step="0.1">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="adresse" placeholder="Adresse complète">
+                </div>
+                <button type="submit">➕ Ajouter le fournisseur</button>
+            </form>
+        </section>
+
+<!-- Tableau de bord -->
+<section class="dashboard">
+    <h2>📊 Tableau de Bord</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Fournisseurs</h3>
+            <span id="totalFournisseurs">0</span>
+        </div>
+        <div class="stat-card">
+            <h3>Note Moyenne</h3>
+            <span id="noteMoyenne">0</span>
+        </div>
+        <div class="stat-card">
+            <h3>Top Spécialité</h3>
+            <span id="topSpecialite">-</span>
+        </div>
+    </div>
+    <button onclick="genererRapportPDF()" style="margin-top: 15px; padding: 10px 15px; background: #2c3e50;">📄 Générer Rapport PDF</button>
+</section>
+
+<!-- Liste des fournisseurs -->
+<section class="list-section">
+    <h2>Liste des fournisseurs</h2>
+    
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Rechercher un fournisseur...">
+    </div>
+    
+    <!-- Filtres avancés -->
+    <div class="filters">
+        <select id="filterSpecialite">
+            <option value="">Toutes les spécialités</option>
+        </select>
+        <select id="filterNote">
+            <option value="">Toutes les notes</option>
+            <option value="5">⭐ 5 étoiles</option>
+            <option value="4">⭐ 4+ étoiles</option>
+            <option value="3">⭐ 3+ étoiles</option>
+        </select>
+        <button onclick="resetFilters()">🔄 Réinitialiser</button>
+    </div>
+    
+    <div id="loading">Chargement...</div>
+    <div id="fournisseursList" class="fournisseurs-grid"></div>
+</section>
+</div>
+
+    <!-- LIBRAIRIE PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- NOTRE CODE JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
